@@ -44,14 +44,15 @@ web_server:
   auth:
     username: ${web_server_username}
     password: ${web_server_password}
-    type: digest
   version: 3
   log: true
   local : true
   include_internal: true
   
 logger:
-  level: INFO
+  level: WARN
+  logs:
+    acw02: ERROR 
   
 api:
   encryption:
@@ -83,7 +84,7 @@ mqtt:
   discovery: false
   keepalive: 30s
   log_topic: null
-  clean_session: false
+  clean_session: true
   idf_send_async: false
   wait_for_connection: false
   topic_prefix: ${dev_name}

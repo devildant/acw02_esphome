@@ -301,6 +301,10 @@ class ACW02 : public Component, public uart::UARTDevice {
 
   // variables command queue
   std::vector<uint8_t> rx_buffer_;
+  // true once a full 34-byte status frame has been decoded since boot.
+  // Until then, AC commands are refused (internal state still holds defaults).
+  bool state_synced_{false};
+  uint32_t last_sync_request_ms_{0};
   uint32_t last_rx_byte_time_{0};
   std::deque<Frame_with_Fingerprint> tx_queue_;
   uint32_t last_tx_{0};
