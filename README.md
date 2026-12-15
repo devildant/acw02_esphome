@@ -28,7 +28,8 @@ Custom ESPHome component for **Teknopoint** and **Airton** (Airton ref: 409729) 
 
 ---
 ## 📑 Table of Contents
-
+- [⏪ ESPHome Versions Before 2026.7.0](#-esphome-versions-before-202670)
+- [⏪ ESPHome Versions Before 2026.11.0](#-esphome-versions-before-2026110)
 - [⚠️ Compatibility Warning](#️-compatibility-warning)
 - [✅ Community Compatibility List](#-community-compatibility-list)
 - [📌 Contribute](#-contribute)
@@ -55,11 +56,43 @@ Custom ESPHome component for **Teknopoint** and **Airton** (Airton ref: 409729) 
 - [🛡️ License](#️-license)
 
 ---
+
+## ⏪ ESPHome Versions Before 2026.7.0
+
+For builds using an ESPHome version earlier than `2026.7.0`, use the following legacy branch:
+
+[legacy/esphome-pre-2026.7](https://github.com/devildant/acw02_esphome/tree/legacy/esphome-pre-2026.7)
+
+The `main` branch is intended for ESPHome `2026.7.0` and later.
+
+---
+
+## ⏪ ESPHome Versions Before 2026.11.0
+
+For builds using an ESPHome version earlier than `2026.11.0`, use the following legacy branch:
+
+[legacy/esphome-pre-2026.11](https://github.com/devildant/acw02_esphome/tree/legacy/esphome-pre-2026.11)
+
+The `main` branch is intended for ESPHome `2026.11.0` and later.
+
+---
+
 ## ⚠️ Compatibility Warning  
 
+> [!CAUTION]
+> **USB connector AC units are not compatible with this firmware.**  
+> - AC units using a **USB port as the Wi-Fi module connector** are not compatible with the `7A 7A ...` firmware provided here.  
+> - These units are compatible with **Tuya MCU** instead.  
+>
+> - The PCBs currently provided in this repository are designed to work with the original **12 V ACW02 connector**, while USB-based versions use **5 V**.  
+>
+> - Some users are currently testing these USB-based units with minor PCB modifications, but this is **not officially supported for now**.  
+> - If there are reliable updates, PCB modification instructions may be added here later, if time allows.
+
+> [!WARNING]
 > **Important**  
 > - Works on most **Teknopoint** units *(unconfirmed but no known issues so far, see the [Community Compatibility List](#-community-compatibility-list))*.  
-> - Works on most **Airton** units *(unconfirmed but no known issues so far, see the [Community Compatibility List](#-community-compatibility-list))*.  
+> - Works on most **Airton** units *(unconfirmed but no known issues so far, see the [Community Compatibility List](#-community-compatibility-list))*.
 > - **Exception – Airton**: AC units using the **Wi-Fi module 409945** are **not compatible** with this firmware.  
 >   - These units use a **Tuya MCU UART protocol** (`55 AA 03 ...`) instead of the custom `7A 7A ...` protocol implemented here.  
 >   - You can still use **all provided hardware parts** (PCB, wiring, and 3D-printed enclosure) from this repository.  
@@ -204,7 +237,7 @@ wifi_password3: "testesp32"
 - [Build on Windows (native)](docs/install_from_windows_directly.md)  
 - [Build on MACOS (native)](docs/install_from_macos_directly.md)
 - [Build on Windows with Docker](docs/install_from_docker_win.md)
-- Build with ESPHome Builder (2025.7.5 minimum) with Home Assistant add-on:  
+- Build with ESPHome Builder (2026.11.0 minimum) with Home Assistant add-on:  
   Use the files in the [`HA-esphome-builder`](HA-esphome-builder) folder with the Home Assistant ESPHome add-on:  
   - [`ha-esphome-builder-acw02-fr.yaml`](HA-esphome-builder/ha-esphome-builder-acw02-fr.yaml) – version française  
   - [`ha-esphome-builder-acw02-en.yaml`](HA-esphome-builder/ha-esphome-builder-acw02-en.yaml) – English version  
@@ -575,8 +608,12 @@ you acknowledge that you do so **entirely at your own risk**.
 
 This repository uses multiple licenses depending on content type:
 
-- **Code** (`*.yaml`, `*.cpp`, `*.h`) — [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.html)
+- **Code** (`*.yaml`, `*.cpp`, `*.h`) — [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)
+
 - **PCB files** (`*.zip`, `*.json`) — [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
 - **3D models** (`*.f3d`, `*.stl`) — [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-> Commercial use of PCB and 3D files is **strictly prohibited**.
+> **Commercial use of the source code, PCB files, and 3D models is prohibited without prior permission from the copyright holder.**
+>
+> Personal and non-commercial use, modification, and redistribution are permitted under the terms of their respective licenses.
