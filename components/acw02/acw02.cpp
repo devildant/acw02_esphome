@@ -167,6 +167,13 @@ namespace esphome {
           rx_buffer_.erase(rx_buffer_.begin(), rx_buffer_.begin() + offset);
       }
 
+      while (state_synced_ && !pending_commands_.empty()) {
+        const auto command = pending_commands_.front();
+        pending_commands_.pop_front();
+
+        mqtt_callback(command.topic, command.payload);
+      }
+
       check_timeout_retry();
 
       static uint32_t last_keepalive = 0;
@@ -1110,6 +1117,17 @@ namespace esphome {
       std::string cmd = topic.substr(topic.find_last_of('/') + 1);
       if (topic.find("/cmd_ac/") != std::string::npos) {
         ESP_LOGW(TAG, "mqtt_callback cmd type cmd_ac !");
+      }
+
+      if (!state_synced_ && topic.find("/cmd_ac/") != std::string::npos) {
+        if (pending_commands_.size() >= 5) {
+          ESP_LOGW(TAG, "Pending command queue is full");
+          return;
+        }
+
+        pending_commands_.push_back({topic, payload});
+        ESP_LOGD(TAG, "Command queued: waiting for initial AC state");
+        return;
       }
 
       //calc start fingerprint
@@ -3958,6 +3976,10 @@ namespace esphome {
               mute_tmp_other_ = false;
             }
         }
+      }
+      if (!state_synced_) {
+        state_synced_ = true;
+        ESP_LOGD(TAG, "Initial AC state synchronized");
       }
       ESP_LOGW(TAG, "decode_state =====>>>> AC frame end !");
     }

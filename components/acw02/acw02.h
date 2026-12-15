@@ -434,6 +434,16 @@ class ACW02 : public Component, public uart::UARTDevice {
   };
   std::deque<MqttPublishEntry> mqtt_publish_queue_;
 
+  // Commands received before initial AC state synchronization
+bool state_synced_ = false;
+
+struct PendingCommand {
+  std::string topic;
+  std::string payload;
+};
+
+std::deque<PendingCommand> pending_commands_;
+
   // Protected functions for command queue
   void process_tx_queue();
 
