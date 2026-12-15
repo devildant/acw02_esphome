@@ -117,3 +117,8 @@ packages:
 acw02:
   id: ac_ctrl
   uart_id: uart_acw02
+
+sensor:
+  - platform: uptime
+    name: "Uptime"
+    update_interval: 60s
