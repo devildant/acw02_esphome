@@ -1,10 +1,10 @@
 substitutions:
-  dev_name: clim-salon
-  dev_friendly: clim salon
+  dev_name: clim
+  dev_friendly: clim
   lang: "fr"
-  api_encrypted_key: "D2oldc0VP++fni6src89tCSC0UwBhNPgyc8vgYN8/mA="
-  ota_password: "motdepasseclim!"
-  ap_password: "fallbackpassword"
+  api_encrypted_key: "xxxxxxxxxxxxxxxxxxxx"
+  ota_password: "xxxxx!"
+  ap_password: "xxxxx"
   web_server_username: admin
   web_server_password: admin
   # ESP32 D1 mini WROOM 32
