@@ -3,6 +3,8 @@ components/acw02/__pycache__/
 
 .vs/
 
+.ci/
+
 .esphome/
 
 perso/
@@ -16,3 +18,4 @@ perso/
 
 # Add personnal YAML config file
 my-esphome-acw02-*.yaml
+secrets.yaml
