@@ -1120,7 +1120,7 @@ namespace esphome {
       }
 
       if (!state_synced_ && topic.find("/cmd_ac/") != std::string::npos) {
-        if (pending_commands_.size() >= 5) {
+        if (pending_commands_.size() >= 8) {
           ESP_LOGW(TAG, "Pending command queue is full");
           return;
         }
