@@ -3,6 +3,9 @@
 #include "esphome/core/helpers.h"
 
 #include <cinttypes>
+#include <cstdlib>
+#include <cmath>
+#include <cerrno>
 
 #ifdef CONFIG_IDF_TARGET_ESP32C6
 #include "driver/gpio.h"
@@ -1137,10 +1140,22 @@ namespace esphome {
         tmp_send_cmd = true;
       } else if (cmd == "fan") {
         tmp_send_cmd = set_fan(payload);
-      } else if (cmd == "temp_c") {
-        tmp_send_cmd = set_temperature_c(std::stof(payload));
-      } else if (cmd == "temp_f") {
-        tmp_send_cmd = set_temperature_f(std::stof(payload));
+      } else if (cmd == "temp_c" || cmd == "temp_f") {
+        char *end = nullptr;
+        errno = 0;
+        const float temp = std::strtof(payload.c_str(), &end);
+
+        if (end == payload.c_str() ||
+            end != payload.c_str() + payload.size() ||
+            errno == ERANGE ||
+            !std::isfinite(temp)) {
+          ESP_LOGW(TAG, "Invalid temperature payload: '%s'", payload.c_str());
+          return;
+        }
+
+        tmp_send_cmd = (cmd == "temp_c")
+          ? set_temperature_c(temp)
+          : set_temperature_f(temp);
       } else if (cmd == "eco") {
         tmp_send_cmd = set_eco(payload == "on");
       } else if (cmd == "night") {
