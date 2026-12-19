@@ -1,10 +1,10 @@
 substitutions:
-  dev_name: acw02-salon
-  dev_friendly: ACW02 salon
+  dev_name: clim
+  dev_friendly: clim
   lang: "fr"
-  api_encrypted_key: "D2oldc0VP++fni6src89tCSC0UwBhNPgyc8vgYN8/mA="
-  ota_password: "REPLACE_WITH_YOUR_PASSWORD"
-  ap_password: "fallbackpassword"
+  api_encrypted_key: "xxxxxxxxxxxxxxxxxxxx"
+  ota_password: "xxxxx!"
+  ap_password: "xxxxx"
   web_server_username: admin
   web_server_password: admin
   # ESP32 D1 mini WROOM 32
@@ -44,14 +44,15 @@ web_server:
   auth:
     username: ${web_server_username}
     password: ${web_server_password}
-    type: digest
   version: 3
   log: true
   local : true
   include_internal: true
   
 logger:
-  level: INFO
+  level: WARN
+  logs:
+    acw02: ERROR 
   
 api:
   encryption:
@@ -69,16 +70,13 @@ wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
   power_save_mode: none
-  # networks:
-  #   - ssid: !secret wifi_ssid
-  #     password: !secret wifi_password
-  #   - ssid: !secret wifi_ssid2
-  #     password: !secret wifi_password2
-  #   - ssid: !secret wifi_ssid3
-  #     password: !secret wifi_password3
-  ap:
-    ssid: ${dev_friendly}
-    password: ${ap_password}
+
+  # Configuration IP Statique
+  # manual_ip:
+  #   static_ip: 192.168.70.14
+  #   gateway: 192.168.70.1
+  #   subnet: 255.255.255.0
+  #   dns1: 192.168.70.1  # Souvent l'IP du routeur
 
 mqtt:
   broker: "" 
@@ -88,7 +86,7 @@ mqtt:
   discovery: false
   keepalive: 30s
   log_topic: null
-  clean_session: false
+  clean_session: true
   idf_send_async: false
   wait_for_connection: false
   topic_prefix: ${dev_name}
@@ -121,3 +119,8 @@ packages:
 acw02:
   id: ac_ctrl
   uart_id: uart_acw02
+
+sensor:
+  - platform: uptime
+    name: "Uptime"
+    update_interval: 60s
